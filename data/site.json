@@ -1,0 +1,126 @@
+{
+  "devices": [
+    {
+      "id": "cabinet",
+      "wire": "legacy",
+      "channel": "probed",
+      "idle": [
+        2110,
+        128,
+        86,
+        39
+      ],
+      "fields": "总功率、三相电流幅值",
+      "writable": false,
+      "clockOffset": 65523,
+      "clockErrorSeconds": 2
+    },
+    {
+      "id": "pilot",
+      "wire": "modern",
+      "channel": "load",
+      "idle": [
+        7,
+        1,
+        420,
+        18
+      ],
+      "fields": "试载插座、起止状态、瓦数、最长秒数",
+      "writable": true,
+      "clockOffset": 65528,
+      "clockErrorSeconds": 3
+    },
+    {
+      "id": "meter",
+      "wire": "legacy",
+      "channel": "total",
+      "idle": [
+        31,
+        5280,
+        2,
+        0
+      ],
+      "fields": "分表号、累计瓦时、运行周期、时间边界标记",
+      "writable": false,
+      "clockOffset": 65533,
+      "clockErrorSeconds": 2
+    },
+    {
+      "id": "lock",
+      "wire": "modern",
+      "channel": "position",
+      "idle": [
+        7,
+        2,
+        1,
+        34
+      ],
+      "fields": "支路端、触点位置、锁定状态、换接命令流水",
+      "writable": true,
+      "clockOffset": 2,
+      "clockErrorSeconds": 3
+    }
+  ],
+  "phaseLimitsDeciAmp": [
+    160,
+    160,
+    160
+  ],
+  "branchCandidates": {
+    "wash": [
+      1,
+      2
+    ],
+    "sweep": [
+      1
+    ],
+    "lift": [
+      3
+    ],
+    "hall": [
+      1,
+      2
+    ]
+  },
+  "testSocket": "P7",
+  "parallelAllowed": false,
+  "settlementSplits": {
+    "hall": 0.6,
+    "public": 0.4
+  },
+  "swapDeadlines": {
+    "hall": 80,
+    "wash": 107
+  },
+  "testLoadWindows": [
+    [
+      18,
+      38
+    ],
+    [
+      65,
+      86
+    ],
+    [
+      90,
+      111
+    ]
+  ],
+  "meterChanges": [
+    {
+      "at": 48,
+      "meter": 31,
+      "branch": "hall",
+      "oldPhase": 1,
+      "candidatePhases": [
+        1,
+        2
+      ]
+    }
+  ],
+  "testTimeErrorSeconds": 3,
+  "settlementReceivers": [
+    "hall-office",
+    "property"
+  ]
+}

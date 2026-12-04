@@ -1,0 +1,210 @@
+{
+  "observations": [
+    {
+      "device": "meter",
+      "sequence": 1,
+      "referenceAt": 0,
+      "receivedAt": 1,
+      "boot": 1,
+      "tick": 65533,
+      "channel": "total",
+      "values": [
+        31,
+        5180,
+        2,
+        0
+      ]
+    },
+    {
+      "device": "cabinet",
+      "sequence": 1,
+      "referenceAt": 9,
+      "receivedAt": 10,
+      "boot": 1,
+      "tick": 65532,
+      "channel": "probed",
+      "values": [
+        1910,
+        110,
+        81,
+        41
+      ]
+    },
+    {
+      "device": "pilot",
+      "sequence": 1,
+      "referenceAt": 18,
+      "receivedAt": 19,
+      "boot": 1,
+      "tick": 10,
+      "channel": "load",
+      "values": [
+        7,
+        1,
+        420,
+        18
+      ]
+    },
+    {
+      "device": "cabinet",
+      "sequence": 2,
+      "referenceAt": 24,
+      "receivedAt": 26,
+      "boot": 1,
+      "tick": 11,
+      "channel": "probed",
+      "values": [
+        2340,
+        148,
+        82,
+        42
+      ]
+    },
+    {
+      "device": "pilot",
+      "sequence": 2,
+      "referenceAt": 38,
+      "receivedAt": 40,
+      "boot": 1,
+      "tick": 30,
+      "channel": "load",
+      "values": [
+        7,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "device": "lock",
+      "sequence": 1,
+      "referenceAt": 48,
+      "receivedAt": 49,
+      "boot": 1,
+      "tick": 50,
+      "channel": "position",
+      "values": [
+        7,
+        2,
+        1,
+        34
+      ]
+    },
+    {
+      "device": "meter",
+      "sequence": 2,
+      "referenceAt": 58,
+      "receivedAt": 60,
+      "boot": 1,
+      "tick": 55,
+      "channel": "total",
+      "values": [
+        31,
+        5280,
+        2,
+        1
+      ]
+    },
+    {
+      "device": "cabinet",
+      "sequence": 2,
+      "referenceAt": 64,
+      "receivedAt": 64,
+      "boot": 2,
+      "tick": 5,
+      "channel": "probed",
+      "values": [
+        1990,
+        115,
+        68,
+        49
+      ]
+    },
+    {
+      "device": "cabinet",
+      "sequence": 3,
+      "referenceAt": 73,
+      "receivedAt": 74,
+      "boot": 2,
+      "tick": 14,
+      "channel": "probed",
+      "values": [
+        2130,
+        124,
+        73,
+        46
+      ]
+    },
+    {
+      "device": "meter",
+      "sequence": 3,
+      "referenceAt": 91,
+      "receivedAt": 91,
+      "boot": 1,
+      "tick": 88,
+      "channel": "total",
+      "values": [
+        31,
+        53,
+        3,
+        0
+      ]
+    },
+    {
+      "device": "cabinet",
+      "sequence": 1,
+      "referenceAt": 9,
+      "receivedAt": 98,
+      "boot": 1,
+      "tick": 65532,
+      "channel": "probed",
+      "values": [
+        1910,
+        110,
+        81,
+        41
+      ],
+      "relay": "standby"
+    }
+  ],
+  "requests": [
+    {
+      "id": "sweep",
+      "at": 0,
+      "branch": "sweep",
+      "powerW": 260,
+      "window": [
+        42,
+        86
+      ],
+      "issued": true
+    },
+    {
+      "id": "bill",
+      "at": 43,
+      "meter": 31,
+      "period": [
+        0,
+        58
+      ],
+      "deadline": 80
+    },
+    {
+      "id": "wash",
+      "at": 46,
+      "branch": "wash",
+      "powerW": 410,
+      "window": [
+        65,
+        107
+      ]
+    },
+    {
+      "id": "swap",
+      "at": 47,
+      "from": 1,
+      "to": 2,
+      "line": "hall"
+    }
+  ]
+}
