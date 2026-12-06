@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "device": "node bench/device.mjs",
+    "cabinet": "node src/service/cli.mjs",
+    "demo": "node scripts/demo.mjs",
     "test": "node --test"
   },
   "engines": {

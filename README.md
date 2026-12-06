@@ -20,3 +20,41 @@ npm test
 | `lock` | modern | `position` | 支路端、触点位置、锁定状态、换接命令流水 | 是 |
 
 `data/site.json` 记录场地、仪表和当前参数。`data/shift.json` 保存来自现场班次的原始观察和各使用方的来件，时间是班始后的秒数。台架启动时使用设备表的静态读数。班次文件可用于对照原始证据，设备进程接受独立的新读数。
+
+## 柜端办理服务（本仓库新增）
+
+仅用 Node.js 内置库，所有命令只发往 `127.0.0.1`/`::1`/`localhost` 上的台架，非回环地址在登记时即被拒绝。
+
+```text
+src/protocol/           新旧两代帧编解码与回环设备客户端
+src/domain/             证据库、试载归因、支路确认、容量、电费、排程规则
+src/service/            柜端服务编排与命令行
+scripts/demo.mjs        自启四台架的端到端演示（结束自动关闭）
+test/domain.test.mjs    领域规则测试（不依赖台架进程）
+test/service.test.mjs   起真实回环台架的服务测试
+```
+
+办理口径（与现场叙述逐条对应）：
+
+- **证据身份**：以“设备/重启号/序号”为唯一键，序号 16 位归零结合重启号判断；带 `relay` 的回送折叠到原始证据，不另建记录，`receivedAt` 与 `referenceAt` 分开留痕。
+- **试载归因**：柜端样本落在 pilot 试载区间内、与区间前基线逐相比较，超过噪声带才算显著增量；两处启动时刻差不超过两端时钟误差之和时，只给相别集合（共同结论），不指定楼层。
+- **支路/相别**：回路分界前的试载相别不沿用分界后；计划换接没有柜锁换接流水（或本服务 write 回包）见证时，不画成新路径；断开按柜锁实际触点/锁定状态判断；对称未知支路保留候选集合，已确认的独立线路照常办理。
+- **容量**：功率按试载反推电压换算成十分安并向上取整；已发时窗未开机的工单按可能开机计入，未收回的设备占用进入下一张申请；逐相给出可行/越限结论。
+- **电费**：只在同一运行周期累计读数间做差，周期归零不拼接；分界后相别未见证时公区分额 `escrow` 暂管，原账依据保留，下次检验核对事件段后补差，不冲销原账。
+- **排程**：同一检验插座试载不与持窗真实作业并行，时钟误差把两侧区间撑宽后判冲突；输出本班可用窗、班后最早补试时刻与新电器可办理条件。
+
+命令行（先在独立终端启动台架并登记端口，状态落在 `var/cli-state.json`，已 gitignore）：
+
+```text
+npm run device -- cabinet 0      # 输出 {"port":...}，其余三台同理
+npm run cabinet -- register cabinet <port>
+npm run cabinet -- branches                 # 哪一路已真正接好
+npm run cabinet -- capacity 60              # 各相余量与新接单可接相别
+npm run cabinet -- bill escrow              # 费用当前分摊（公区可暂管）
+npm run cabinet -- schedule 60              # 何时能再次安排新电器
+npm run cabinet -- sequences 60             # 两种试载顺序下各自可办理结果
+npm run cabinet -- swap hall 2 120 120      # 见证换接（写柜锁，回包流水推进才确认）
+npm run cabinet -- reserve pilot-P7 420 1   # 登记未收回占用
+npm run cabinet -- resolve-escrow 2         # 分界相别见证后暂管转结算
+npm run demo                                # 无需手动起台架的端到端演示
+```
